@@ -165,7 +165,7 @@ for name in ${names[@]}; do
 
     elif [[ $step = NANO ]]; then
       outname=NANO-${name}_${year}
-      cmsDriver.py step4 --fileout file:$outname.root --mc --eventcontent $nano_eventcontent --datatier NANOAODSIM --conditions $nano_conditions --step NANO --scenario pp --era $nano_era --nThreads $nThreads ||
+      cmsDriver.py step4 --fileout file:$outname.root --mc --eventcontent $nano_eventcontent --datatier NANOAODSIM --conditions $nano_conditions --step NANO --scenario pp --era $nano_era --no_exec --python_filename=${utils}/inputs/$outname.py --nThreads $nThreads ||
         die "failed to generate NANO config file"
     else
       die "unknown step $step"
